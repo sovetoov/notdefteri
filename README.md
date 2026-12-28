@@ -6,7 +6,11 @@ Konsol tabanlı öğrenci not ve karne yönetim sistemi. C++20 standartlarında,
 
 - Nurislam Sovetov — 449938 
 - Mohammad Chabane Konfe — 449911
-## Proje Yapısı
+
+## Katkılar
+- **Nurislam Sovetov (449938):** Proje mimarisi, C++20 sınıflarının geliştirilmesi ve dokümantasyon.
+- **Mohammad Chabane Konfe (449911):** Kodların test edilmesi ve hata kontrolü.
+
 ```text
 notproje/
 ├── CMakeLists.txt

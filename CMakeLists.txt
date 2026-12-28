@@ -10,7 +10,9 @@ add_library(cekirdek
         src/sinav.cpp
         src/odev.cpp
         src/proje.cpp
-        src/ders_kaydi.cpp)  # сюда добавляем каждый новый .cpp (кроме main.cpp)
+        src/ders_kaydi.cpp
+        src/karne.cpp
+        src/not_defteri.cpp)  # сюда добавляем каждый новый .cpp (кроме main.cpp)
 target_include_directories(cekirdek PUBLIC include)
 if(MSVC)
     target_compile_options(cekirdek PUBLIC /W4)

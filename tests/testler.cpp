@@ -12,6 +12,55 @@
 #include <type_traits>
 
 #include "ders_kaydi.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+#include "liste.hpp"
+#include "ogrenci.hpp"
+
+static void testListeOgrenci() {
+    using okul::Liste;
+    using okul::Ogrenci;
+
+    Liste<Ogrenci> bos;
+    assert(bos.bosMu());
+    assert(bos.boyut() == 0);
+
+    std::size_t sayac = 0;
+    for (const auto& o : bos) {
+        (void)o;
+        ++sayac;
+    }
+    assert(sayac == 0);
+
+    Liste<Ogrenci> liste;
+    Ogrenci o1{"202612345", "Ayse", "Yilmaz"};
+    Ogrenci o2{"202612346", "Ali", "Demir"};
+    Ogrenci o3{"202612347", "Zeynep", "Kaya"};
+
+    liste.ekleSona(o1);
+    assert(!liste.bosMu());
+    assert(liste.boyut() == 1);
+
+    liste.ekleSona(o2);
+    liste.ekleSona(o3);
+    assert(liste.boyut() == 3);
+
+    std::vector<Ogrenci> okunan;
+    for (const auto& o : liste) {
+        okunan.push_back(o);
+    }
+    assert(okunan.size() == 3);
+    assert(okunan[0] == o1);
+    assert(okunan[1] == o2);
+    assert(okunan[2] == o3);
+
+    Liste<Ogrenci> tasinan = std::move(liste);
+    assert(tasinan.boyut() == 3);
+    assert(liste.bosMu());
+}
+
 using okul::Ogrenci;
 static bool yakin(double a, double b) { return std::abs(a - b) < 1e-9; }
 
@@ -93,4 +142,5 @@ int main() {
     testDegerlendirme();
     testDersKaydi();
     std::cout << "Tüm testler geçti\n";
+    testListeOgrenci();
 }
